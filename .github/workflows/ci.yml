@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20.12', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --version
+      - name: Check there are no dependencies to install
+        run: node -e "const p=require('./package.json'); if (p.dependencies||p.devDependencies) { console.error('AINA has zero npm dependencies'); process.exit(1) }"
+      - run: npm test
+
+  container:
+    name: Container build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -t aina:ci .
+      - name: Start with no settings and check it answers locally
+        run: |
+          docker run -d --name aina aina:ci
+          for i in $(seq 1 30); do
+            if docker exec aina node -e "fetch('http://127.0.0.1:3000/api/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then exit 0; fi
+            sleep 1
+          done
+          docker logs aina
+          exit 1
