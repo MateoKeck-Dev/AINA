@@ -1,0 +1,14 @@
+{
+  "name": "AINA — your daily edition",
+  "short_name": "AINA",
+  "description": "One personalized daily edition. Read, Listen, Watch, Scroll. Stay informed, not addicted.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

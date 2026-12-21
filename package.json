@@ -1,0 +1,16 @@
+{
+  "name": "aina",
+  "version": "0.1.0",
+  "description": "AINA — one personalized daily edition: Read, Listen, Watch, Scroll. Stay informed, not addicted.",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20.12" },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1",
+    "editor": "node scripts/editor.js",
+    "ingest": "node scripts/ingest.js"
+  }
+}

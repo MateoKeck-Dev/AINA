@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AINA</title>
+<meta name="description" content="One personalized daily edition. Read, Listen, Watch, Scroll. Stay informed, not addicted.">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the news</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="AINA front page">AINA</a>
+  <nav class="formats" aria-label="Formats">
+    <a href="#/" data-nav="read">Read</a>
+    <a href="#/listen" data-nav="listen">Listen</a>
+    <a href="#/watch" data-nav="watch">Watch</a>
+    <a href="#/scroll" data-nav="scroll">Scroll</a>
+  </nav>
+  <nav class="tools" aria-label="Tools">
+    <a href="#/saved" data-nav="saved">Saved</a>
+    <a href="#/search" data-nav="search">Search</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+  </nav>
+</header>
+<div id="notices" aria-live="polite"></div>
+<main id="main" tabindex="-1"><p class="loading">Loading today’s edition…</p></main>
+<footer class="foot">
+  <p class="motto">Stay informed, not addicted.</p>
+  <p><a href="#/corrections">Corrections and changes</a> · <a href="#/sources">Sources and licences</a> · <a href="#/about">How AINA works</a></p>
+</footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
